@@ -1,0 +1,33 @@
+:root{
+    --tile-1: #50AA9B;
+    --tile-2: #70D2AA;
+    --tile-3: #91B99B;
+    --tile-4: #B8DAC3;
+    --tile-5: #7AEFEE;
+    --tile-6: #8580A7;
+    --tile-7: #435672;
+    --tile-8: #170C56;
+    --tile-9: #D5769C;
+    --tile-10: #C8A5B9;
+    --tile-11: #DF9ED5;
+    --tile-12: #8C377F;
+    --tile-13: #BE5076;
+    --tile-14: #8C374B;
+    --tile-15: #E3335A;
+    --tile-16: #CF3625;
+    --tile-17: #BB825F;
+    --tile-18: #E19C32;
+    --tile-19: #E9BF55;
+    --tile-20: #90B1B8;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        #CBFFFB 0%,
+        #FFFFFF 50%,
+        #EFCBFF 100%
+    );
+}

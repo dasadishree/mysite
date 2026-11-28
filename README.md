@@ -1,6 +1,36 @@
 # my personal website!
 view at https://dasadishree.me
 
+color square palletes colors for the squares in the background:
+#50AA9B
+#70D2AA
+#91B99B
+#B8DAC3
+#7AEFEE
+#8580A7
+#435672
+#170C56
+#D5769C
+#C8A5B9
+#DF9ED5
+#8C377F
+#BE5076
+#8C374B
+#E3335A
+#CF3625
+#BB825F
+#E19C32
+#E9BF55
+#90B1B8
+
+gradient in the background
+top: CBFFFB 100% to FFFFFF 0%
+bottom: FFFFFF 0% to EFCBFF 100%
+
+update!!! new version
+- to do: like the whole thing
+- also want to make old site versions visible at dasadishree.me/2025 and etc?? or maybe not ill see
+
 INSPO:
 - ciaragan.com - i esp like her header section, i like how all the pics/elements kinda get subtly bigger and smaller, i also like the features section on her exhibits page, i want to recreate that w a code backgorund for my coding projects, also i like the stamp vibe on her about page maybe ill recreate that for my awards?
 - den.cool -  i like the 3d elemenets and balloons and how they r interactive
