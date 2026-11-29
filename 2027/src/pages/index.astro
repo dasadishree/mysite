@@ -8,6 +8,7 @@ const initialPhoto = photos[0] ?? '/mephotos/me1.png';
 
 const aboutPhotos = readdirSync('public/aboutphotos')
     .filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
+    .sort(() => Math.random() - 0.5)
     .map((file) => `/aboutphotos/${file}`);
 const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
 ---
@@ -74,7 +75,12 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
             <div class="about-photos">
                 {aboutPhotos.slice(0,4).map((photo, i) => (
                     <div class={`about-photo about-photo-${i + 1}`}>
-                        <img src={photo} alt={`About me photo ${i + 1}`} />
+                        <img 
+                            src={photo}
+                            alt={`About me photo ${i + 1}`}
+                            class="about-photo-image"
+                            data-photos={JSON.stringify(aboutPhotos)}
+                        />
                     </div>
                 ))}
             </div>
@@ -82,6 +88,7 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
             <div class="about-text">
             </div>
         </section>
+
         <script is:inline>
             const image = document.querySelector('#portrait-image');
             if(image){
@@ -94,6 +101,34 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
                     }, 3000);
                 }
             }
+            const aboutImages = document.querySelectorAll('.about-photo-image');
+            const aboutPhotos = JSON.parse(aboutImages[0]?.dataset.photos || '[]');
+
+            const currentPhotos = Array.from(aboutImages, image =>
+                aboutPhotos.indexOf(image.getAttribute('src'))
+            );
+
+            aboutImages.forEach((image, i) => {
+                if(aboutPhotos.length <= aboutImages.length) return;
+                setTimeout(() => {
+                    setInterval(() => {
+                        const usedByOthers = new Set(
+                            currentPhotos.filter((_, index) => index !== i)
+                        );
+
+                        const available = aboutPhotos
+                            .map((_, index) => index)
+                            .filter(index => !usedByOthers.has(index));
+
+                        const nextIndex = available[
+                            Math.floor(Math.random() * available.length)
+                        ];
+
+                        currentPhotos[i] = nextIndex;
+                        image.src = aboutPhotos[nextIndex];
+                    }, 3000);
+                }, i*750);
+            });
         </script>
     </body>
 </html>
