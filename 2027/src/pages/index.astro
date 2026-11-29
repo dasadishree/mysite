@@ -1,11 +1,49 @@
+---
 import './index.css';
+
+const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
+---
+
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <title>My Website</title>
+        <title>Adishree Das</title>
     </head>
     <body>
-        <h1>wip!</h1>
+        <main class="start-screen">
+            <div class="mosaic">
+                {Array.from({ length: 450 }, (_, i) => {
+                    const color = ((i * 7 + Math.floor(i / 25) * 3) % 20) + 1;
+                    return (
+                        <div
+                            class="tile"
+                            style={`--tile-color: var(--tile-${color})`}
+                        />
+                    );
+                })}
+            </div>
+            <img
+                class="lace lace-top"
+                src="/lace/top.png"
+                alt=""
+            />
+            <img
+                class="lace lace-bottom"
+                src="/lace/bottom.png"
+                alt=""
+            />
+            <section class="introduction">
+                <div class="hello">hii i'm</div>
+                <h1>Adishree Das!</h1>
+            </section>
+            <div class="portrait">
+                <img
+                    src="/photos/me1.png"
+                    alt="Adishree Das"
+                />
+            </div>
+        </main>
     </body>
 </html>
