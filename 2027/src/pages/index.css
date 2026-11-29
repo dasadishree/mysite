@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Serif:ital@0;1&display=swap');
 :root{
     --tile-1: #50AA9B;
     --tile-2: #70D2AA;
@@ -39,9 +40,10 @@ body{
 }
 .lace{
     position: absolute;
+    z-index: 3;
     left: 0;
     width: 100%;
-    height: 20vh;
+    height: clamp(40px, 20vh, 150px);
     object-fit: fill;
     pointer-events: none;
 }
@@ -54,33 +56,32 @@ body{
 .introduction{
     position: absolute;
     z-index: 2;
-    left: 4.5%;
-    top: 38.5%;
-    width: 57%;
+    left: 5.5%;
+    top: 35.5%;
+    width: 58%;
 }
 .hello{
-    font-family: "Brush Script MT", "Segoe Script", cursive;
-    font-size: clamp(65px, 8.5vw, 155px);
-    font-weight: bold;
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(55px, 7.5vw, 115px);
+    font-weight: 400;
     font-style: italic;
     line-height: 0.95;
     color: #8580A7;
-    -webkit-text-stroke: 3px white;
+    -webkit-text-stroke: clamp(12px, 1.95vw, 30px) white;
     paint-order: stroke fill;
 }
 h1{
-    margin: 5px 0 0;
-    font-family: "Arial Rounded MT Bold", Arial, sans-serif;
-    font-size: clamp(55px, 10vw, 190px);
-    font-weight: 900;
+    margin: 20px 0 0;
+    font-family: "Boldonse", sans-serif;
+    font-size: clamp(48px, 7.2vw, 110px);
+    font-weight: 400;
     line-height: 1;
     white-space: nowrap;
     background: linear-gradient(
-        100deg,
-        #C8A5B9,
-        #D9A9C8,
-        #7AEFEE,
-        #C8A5B9
+        90deg,
+        #C8A5B9 0%,
+        #7AEFEE 50%,
+        #C8A5B9 100%
     );
     background-clip: text;
     -webkit-background-clip: text;
@@ -93,16 +94,19 @@ h1{
 .portrait{
     position: absolute;
     z-index: 2;
-    top: 30.2%;
+    top: 22.2%;
     right: 6.5%;
     width: 28%;
     aspect-ratio: 1 / 1;
+    overflow: hidden;
 }
 .portrait img{
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
+    transition: opacity 0.4s ease;
 }
 .start-screen{
     position: relative;
@@ -121,16 +125,20 @@ h1{
     position: absolute;
     inset: 0;
     display: grid;
-    grid-template-columns: repeat(25, minmax(0, 1fr));
-    grid-template-rows: repeat(18, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-columns: repeat(auto-fill, clamp(24px, 3.6vw, 55px));
+    grid-auto-rows: clamp(24px, 3.6vw, 55px);
+    justify-content: center;
+    align-content: center;
+    gap: clamp(2px, 0.3vw, 5px);
     padding: 5px;
     z-index: 0;
+    pointer-events: none;
 }
 .tile{
-    min-width: 0;
-    min-height: 0;
+    width: 100%;
+    height: 100%;
     background-color: var(--tile-color);
+    opacity: 0.25;
 }
 @media(max-width: 700px) {
     .mosaic{

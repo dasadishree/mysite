@@ -1,6 +1,10 @@
 ---
 import './index.css';
-
+import { readdirSync } from 'node:fs';
+const photos = readdirSync('public/mephotos')
+    .filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
+    .map((file)=> `/mephotos/${file}`);
+const initialPhoto = photos[0] ?? '/mephotos/me1.png';
 const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
 ---
 
@@ -35,15 +39,30 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
                 alt=""
             />
             <section class="introduction">
-                <div class="hello">hii i'm</div>
+                <div class="hello">hi i'm</div>
                 <h1>Adishree Das!</h1>
             </section>
             <div class="portrait">
                 <img
-                    src="/photos/me1.png"
+                    id="portrait-image"
+                    src={initialPhoto}
+                    data-photos={JSON.stringify(photos)}
                     alt="Adishree Das"
                 />
             </div>
         </main>
+        <script is:inline>
+            const image = document.querySelector('#portrait-image');
+            if(image){
+                const photos = JSON.parse(image.dataset.photos || '[]');
+                let currentIndex = photos.indexOf(image.getAttribute('src'));
+                if(photos.length > 1) {
+                    setInterval(() => {
+                        currentIndex = (currentIndex + 1) % photos.length;
+                        image.src = photos[currentIndex];
+                    }, 3000);
+                }
+            }
+        </script>
     </body>
 </html>
