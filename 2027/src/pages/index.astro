@@ -5,6 +5,10 @@ const photos = readdirSync('public/mephotos')
     .filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
     .map((file)=> `/mephotos/${file}`);
 const initialPhoto = photos[0] ?? '/mephotos/me1.png';
+
+const aboutPhotos = readdirSync('public/aboutphotos')
+    .filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
+    .map((file) => `/aboutphotos/${file}`);
 const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
 ---
 
@@ -51,6 +55,33 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
                 />
             </div>
         </main>
+
+        <section class="about-section">
+            <div class="mosaic">
+                {Array.from({ length: 450 }, (_, i) => {
+                    const color = ((i * 7 + Math.floor(i / 25) * 3) % 20) + 1;
+                    return (
+                        <div
+                            class="tile"
+                            style={`--tile-color: var(--tile-${color})`}
+                        />
+                    );
+                })}
+            </div>
+            <img class="lace lace-top" src="/lace/top.png" alt=""/>
+            <img class="lace lace-bottom" src="/lace/bottom.png" alt=""/>
+            <h2 class="about-title">about</h2>
+            <div class="about-photos">
+                {aboutPhotos.slice(0,4).map((photo, i) => (
+                    <div class={`about-photo about-photo-${i + 1}`}>
+                        <img src={photo} alt={`About me photo ${i + 1}`} />
+                    </div>
+                ))}
+            </div>
+
+            <div class="about-text">
+            </div>
+        </section>
         <script is:inline>
             const image = document.querySelector('#portrait-image');
             if(image){
