@@ -8,8 +8,19 @@ const initialPhoto = photos[0] ?? '/mephotos/me1.png';
 
 const aboutPhotos = readdirSync('public/aboutphotos')
     .filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
-    .sort(() => Math.random() - 0.5)
-    .map((file) => `/aboutphotos/${file}`);
+    .map((file) => ({
+        src: `/aboutphotos/${file}`,
+        caption: {
+            'pic1-dithered.png': 'me in austin, texas for stasis, my first hardware hackathon!',
+            'pic2-dithered.png': 'me & co-orgs organizing polaris, a hackathon in toronto!',
+            'pic3.png': 'haya & me at snowglobe in San Francisco',
+            'pic4-dithered.png': 'w/ friends in toronto!',
+            'pic5-dithered.png': 'google codenext goodbye photo!',
+            'pic6-dithered.png': 'all-girls hackathon at duolingo hq'
+        }[file] || ''
+    }))
+    .sort(() => Math.random() - 0.5);
+
 const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
 ---
 
@@ -76,11 +87,12 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
                 {aboutPhotos.slice(0,4).map((photo, i) => (
                     <div class={`about-photo about-photo-${i + 1}`}>
                         <img 
-                            src={photo}
-                            alt={`About me photo ${i + 1}`}
+                            src={photo.src}
+                            alt={photo.caption}
                             class="about-photo-image"
                             data-photos={JSON.stringify(aboutPhotos)}
                         />
+                        <div class="photo-caption">{photo.caption}</div>
                     </div>
                 ))}
             </div>
@@ -89,7 +101,13 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
                 <p class="about-intro">
                     i'm a highschool senior from NY who loves tech and business (especially AI, HCI, and UI/UX design)!
                     <br/>
-                    check out my <a href="/projects">projects</a> and <a href="/sidequests">sidequests</a> pages!
+                    check out my <a href="/projects">projects</a> and <a href="/sidequests">sidequests</a> and feel free to&nbsp;
+                    <span class="tooltip">
+                        <a href="#contact">contact me :)</a>
+                        <span class="tooltip-text">
+                            dasadishree@gmail.com (click for other ways)
+                        </span>
+                    </span>
                 </p>
 
                 <details class="about-group" open>
@@ -218,21 +236,21 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
                 }
             }
             const aboutImages = document.querySelectorAll('.about-photo-image');
-            const aboutPhotos = JSON.parse(aboutImages[0]?.dataset.photos || '[]');
+            const photos = JSON.parse(aboutImages[0]?.dataset.photos || '[]');
 
             const currentPhotos = Array.from(aboutImages, image =>
-                aboutPhotos.indexOf(image.getAttribute('src'))
+                photos.findIndex(photo => photo.src === image.getAttribute('src'))
             );
 
             aboutImages.forEach((image, i) => {
-                if(aboutPhotos.length <= aboutImages.length) return;
+                if(photos.length <= aboutImages.length) return;
                 setTimeout(() => {
                     setInterval(() => {
                         const usedByOthers = new Set(
                             currentPhotos.filter((_, index) => index !== i)
                         );
 
-                        const available = aboutPhotos
+                        const available = photos
                             .map((_, index) => index)
                             .filter(index => !usedByOthers.has(index));
 
@@ -241,7 +259,9 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
                         ];
 
                         currentPhotos[i] = nextIndex;
-                        image.src = aboutPhotos[nextIndex];
+                        image.src = photos[nextIndex].src;
+                        image.alt = photos[nextIndex].caption;
+                        image.nextElementSibling.textContent = photos[nextIndex].caption;
                     }, 3000);
                 }, i*750);
             });
