@@ -383,12 +383,13 @@ a{
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     background: linear-gradient(to bottom, #CBFFFB, #FFFFFF 50%, #EFCBFF);
 }
 .projects-mosaic{
     position: absolute;
-    inset: -12%;
+    inset: 0;
     display: grid;
     grid-template-columns: repeat(25, clamp(24px, 3.6vw, 55px));
     grid-auto-rows: clamp(24px, 3.6vw, 55px);
@@ -396,8 +397,18 @@ a{
     align-content: center;
     gap: clamp(2px, 0.3vw, 5px);
     padding: 5px;
-    transform: scale(3.2);
+    z-index: 0;
+    transform: scale(1);
     transform-origin: center;
+    animation: mosaic-zoom 1.8s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+@keyframes mosaic-zoom{
+    from{
+        transform: scale(1)
+    }
+    to {
+        transform: scale(4.5);
+    }
 }
 .project-title{
     position: absolute;
@@ -423,16 +434,6 @@ a{
     padding: 5px;
     transform: scale(3.2);
     transform-origin: center;
-}
-.projects-tile{
-    position: relative;
-    min-width: 0;
-    min-height: 0;
-    padding: 0;
-    overflow: hidden;
-    border: none;
-    background: var(--tile-color);
-    cursor: pointer;
 }
 .project-tile img{
     width: 100%;

@@ -20,46 +20,6 @@ const aboutPhotos = readdirSync('public/aboutphotos')
         }[file] || ''
     }))
     .sort(() => Math.random() - 0.5);
-
-const projects = [
-    {
-        name: 'PetalPal',
-        image: '/projectphotos/petalpal.png',
-        description: '',
-        github: '',
-        website: ''
-    },
-    {
-        name: 'Stampd',
-        image: '/projectphotos/stampd.png',
-        description: '',
-        github: '',
-        website: ''
-    }, 
-    {
-        name: 'Lookaluxe',
-        image: '/projectphotos/lookaluxe.png',
-        description: '',
-        github: '',
-        website: ''
-    },
-    {
-        name: 'Smonsters',
-        image: '/projectphotos/smonsters.png',
-        description: '',
-        github: '',
-        website: ''
-    },
-    {
-        name: 'Dreemoji',
-        image: '/projectphotos/dreemoji.png',
-        description: '',
-        github: '',
-        website: ''
-    }
-];
-
-const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
 ---
 
 <!doctype html>
@@ -258,48 +218,6 @@ const tiles = Array.from({ length: 25 * 18 }, (_, i) => i);
                             &nbsp;about social media algorithms</li>
                     </ul>
                 </details>
-            </div>
-        </section>
-
-        <section class="projects-section">
-            <div class="mosaic projects-mosaic">
-                {Array.from({ length: 450 }, (_, i) => {
-                    const color = ((i * 7 + Math.floor(i/25)*3)%20)+1;
-                    return(
-                        <div
-                            class="tile"
-                            style={`--tile-color: var(--tile-${color})`}
-                        />
-                    );
-                })}
-            </div>
-            <img class="lace lace-top" src="/lace/top.png" alt=""/>
-            <img class="lace lace-bottom" src="/lace/bottom.png" alt=""/>
-            <h2 class="project-title">projects</h2>
-            <div class="projects-grid">
-                {projects.map((project, i) => (
-                    <button
-                        class="project-tile"
-                        data-project-index={i}
-                        style={`--tile-color: var(--tile-${(i * 7 % 20) + 1})`}
-                        aria-label={`View ${project.name}`}
-                    >  
-                        <img src={project.image} alt={project.name}/>
-                    </button>
-                ))}
-            </div>
-
-            <div class="project-detail" id="project-detail">
-                <button class="project-close" id="project-close" aria-label="Close project">×</button>
-                <img id="project-image" src={projects[0].image} alt={projects[0].name}/>
-                <div class="project-info">
-                    <h3 id="project-name">{projects[0].name}</h3>
-                    <p id="project-description">{projects[0].description}</p>
-                    <div class="project-links">
-                        <a id="project-github" href="#" target="_blank" hidden>Github ↗</a>
-                        <a id="project-website" href="#" target="_blank" hidden>Website ↗</a>
-                    </div>
-                </div>
             </div>
         </section>
 
