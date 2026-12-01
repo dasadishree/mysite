@@ -54,8 +54,6 @@ projects:
 - cold spring harbor lab (LI)
 - google (NYC)
 - sunbeam nyc
-- daydream nyc
 - campfire li
 - teenhacks li
 - blood cancer united (LI)
-- etre girls (NYC)

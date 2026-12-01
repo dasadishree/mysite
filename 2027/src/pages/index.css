@@ -129,7 +129,7 @@ h1{
     grid-template-columns: repeat(auto-fill, clamp(24px, 3.6vw, 55px));
     grid-auto-rows: clamp(24px, 3.6vw, 55px);
     justify-content: center;
-    align-content: center;
+    align-content: start;
     gap: clamp(2px, 0.3vw, 5px);
     padding: 5px;
     z-index: 0;
@@ -394,7 +394,7 @@ a{
     grid-template-columns: repeat(25, clamp(24px, 3.6vw, 55px));
     grid-auto-rows: clamp(24px, 3.6vw, 55px);
     justify-content: center;
-    align-content: center;
+    align-content: start;
     gap: clamp(2px, .3vw, 5px);
     padding: 5px;
     z-index: 2;
@@ -427,32 +427,31 @@ a{
     display: block;
     position: relative;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 100%;
     min-width: 0;
     padding: 0;
     margin: 0;
     border: none;
-    outline: none;
     border-radius: 0;
     overflow: hidden;
     background: var(--tile-color);
     cursor: pointer;
-}
-.projects-mosaic > .tile{
-    aspect-ratio: 1 / 1;
 }
 .project-tile img{
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.6;
-    mix-blend-mode: multiply;
-    transition: opacity .3s ease, transform .3s ease;
+    opacity: .35;
+    filter: saturate(.45);
+    transition: opacity .3s ease, filter .3s ease;
+}
+.projects-mosaic > .tile{
+    aspect-ratio: 1 / 1;
 }
 .project-tile:hover img{
-    opacity: 0.85;
-    transform: scale(1.05);
+    opacity: 0.7;
+    filter: saturate(.7);
 }
 .project-detail{
     position: absolute;
