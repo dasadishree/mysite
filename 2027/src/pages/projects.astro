@@ -203,7 +203,7 @@ const projects = [
     <body>
         <a href="/" class="back-home">← home</a>
         <section class="projects-section">
-            <div class="mosaic projects-mosaic">
+            <div class="projects-mosaic">
                 {Array.from({ length: 450 }, (_, i) => {
                     const projectPositions = [
                         2, 7, 11, 16, 21, 26, 30, 35, 40,
@@ -211,7 +211,7 @@ const projects = [
                         87, 92, 97, 102, 107, 112, 117, 122, 127
                     ];
                     const projectIndex = projectPositions.indexOf(i);
-                    const color = ((i * 7 + Math.floor(i/25)*3)%20)+1;
+                    const color = ((i*7+Math.floor(i/25)*3)%20)+1;
                     return projectIndex !== -1 ? (
                         <button
                             class="project-tile"
@@ -232,6 +232,7 @@ const projects = [
                     );
                 })}
             </div>
+
             <img class="lace lace-top" src="/lace/top.png" alt=""/>
             <img class="lace lace-bottom" src="/lace/bottom.png" alt=""/>
             <h2 class="project-title">projects</h2>

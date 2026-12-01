@@ -388,52 +388,39 @@ a{
     background: linear-gradient(to bottom, #CBFFFB, #FFFFFF 50%, #EFCBFF);
 }
 .projects-mosaic{
-    position: relative;
-    inset: auto;
-    width: 100%;
-    box-sizing: border-box;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-auto-rows: auto;
-    gap: clamp(3px, 0.5vw, 7px);
-    padding: 100px clamp(5px, 1vw, 15px) 50px;
-    z-index: 1;
-    animation: mosaic-zoom 1.8s cubic-bezier(.2, .7, .2, 1) both;
-}
-@keyframes mosaic-zoom{
-    from{
-        transform: scale(.8);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-.project-title{
     position: absolute;
-    z-index: 3;
-    top: 7%;
-    right: 6%;
-    margin: 0;
-    color: #8580A7;
-    font-family: "Instrument Serif", serif;
-    font-style: italic;
-    font-size: clamp(48px, 7vw, 90px);
-}
-.projects-grid{
-    position: absolute;
-    z-index: 2;
     inset: 0;
     display: grid;
     grid-template-columns: repeat(25, clamp(24px, 3.6vw, 55px));
     grid-auto-rows: clamp(24px, 3.6vw, 55px);
     justify-content: center;
     align-content: center;
-    gap: clamp(2px, 0.3vw, 5px);
+    gap: clamp(2px, .3vw, 5px);
     padding: 5px;
-    transform: scale(3.2);
-    transform-origin: center;
+    z-index: 2;
+    transform: scale(1);
+    transform-origin: center center;
+    animation: mosaic-zoom 1.8s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+@keyframes mosaic-zoom{
+    from{
+        transform: scale(1);
+    }
+    to {
+        transform: scale(4.5);
+    }
+}
+
+.project-title{
+    position: absolute;
+    z-index: 3;
+    top: 0%;
+    right: 6%;
+    margin: 0;
+    color: #8580A7;
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: clamp(48px, 7vw, 90px);
 }
 .project-tile{
     appearance: none;
