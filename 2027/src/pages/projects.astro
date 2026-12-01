@@ -205,8 +205,26 @@ const projects = [
         <section class="projects-section">
             <div class="mosaic projects-mosaic">
                 {Array.from({ length: 450 }, (_, i) => {
+                    const projectPositions = [
+                        2, 7, 11, 16, 21, 26, 30, 35, 40,
+                        45, 49, 54, 59, 64, 68, 73, 78, 83,
+                        87, 92, 97, 102, 107, 112, 117, 122, 127
+                    ];
+                    const projectIndex = projectPositions.indexOf(i);
                     const color = ((i * 7 + Math.floor(i/25)*3)%20)+1;
-                    return(
+                    return projectIndex !== -1 ? (
+                        <button
+                            class="project-tile"
+                            data-project-index={projectIndex}
+                            aria-label={`View ${projects[projectIndex].name}`}
+                            style={`--tile-color: var(--tile-${color})`}
+                        >
+                            <img
+                                src={projects[projectIndex].image}
+                                alt={projects[projectIndex].name}
+                            />
+                        </button>
+                    ) : (
                         <div
                             class="tile"
                             style={`--tile-color: var(--tile-${color})`}
@@ -217,28 +235,6 @@ const projects = [
             <img class="lace lace-top" src="/lace/top.png" alt=""/>
             <img class="lace lace-bottom" src="/lace/bottom.png" alt=""/>
             <h2 class="project-title">projects</h2>
-            <div class="projects-grid">
-                {Array.from({length: 150 }, (_, i) => {
-                    const projectPositions = [
-                        2, 7, 11, 16, 21, 26, 30, 35, 40,
-                        45, 49, 54, 59, 64, 68, 73, 78, 83,
-                        87, 92, 97, 102, 107, 112, 117, 122, 127
-                    ];
-                    const projectIndex = projectPositions.indexOf(i);
-                    const color = ((i*7+Math.floor(i/5)*3)%20)+1;
-                    return projectIndex !== -1 ? (
-                        <button
-                            class="project-tile"
-                            data-project-index={projectIndex}
-                            aria-label={`View ${projects[projectIndex].name}`}
-                        >
-                            <img src={projects[projectIndex].image} alt={projects[projectIndex].name}/>
-                        </button>
-                    ) : (
-                        <div class="tile" style={`--tile-color: var(--tile-${color})`}/>
-                    );
-                })}
-            </div>
 
             <div class="project-detail" id="project-detail">
                 <button class="project-close" id="project-close" aria-label="Close project">×</button>

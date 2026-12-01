@@ -388,26 +388,26 @@ a{
     background: linear-gradient(to bottom, #CBFFFB, #FFFFFF 50%, #EFCBFF);
 }
 .projects-mosaic{
-    position: absolute;
-    inset: 0;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    box-sizing: border-box;
     display: grid;
-    grid-template-columns: repeat(25, clamp(24px, 3.6vw, 55px));
-    grid-auto-rows: clamp(24px, 3.6vw, 55px);
-    justify-content: center;
-    align-content: center;
-    gap: clamp(2px, 0.3vw, 5px);
-    padding: 5px;
-    z-index: 0;
-    transform: scale(1);
-    transform-origin: center;
-    animation: mosaic-zoom 1.8s cubic-bezier(.2, .7, .2, 1) forwards;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: clamp(3px, 0.5vw, 7px);
+    padding: 100px clamp(5px, 1vw, 15px) 50px;
+    z-index: 1;
+    animation: mosaic-zoom 1.8s cubic-bezier(.2, .7, .2, 1) both;
 }
 @keyframes mosaic-zoom{
     from{
-        transform: scale(1)
+        transform: scale(.8);
+        opacity: 0;
     }
     to {
-        transform: scale(4.5);
+        transform: scale(1);
+        opacity: 1;
     }
 }
 .project-title{
@@ -435,16 +435,37 @@ a{
     transform: scale(3.2);
     transform-origin: center;
 }
+.project-tile{
+    appearance: none;
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    outline: none;
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--tile-color);
+    cursor: pointer;
+}
+.projects-mosaic > .tile{
+    aspect-ratio: 1 / 1;
+}
 .project-tile img{
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.55;
+    opacity: 0.6;
+    mix-blend-mode: multiply;
     transition: opacity .3s ease, transform .3s ease;
 }
 .project-tile:hover img{
-    opacity: 1;
-    transform: scale(1.06);
+    opacity: 0.85;
+    transform: scale(1.05);
 }
 .project-detail{
     position: absolute;
