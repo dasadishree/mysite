@@ -14,7 +14,8 @@
 }
 .project-background .projects-mosaic{
     animation: none;
-    transform: none;
+    transform: scale(4.5);
+    transform-origin: var(--zoom-origin-x, center) var(--zoom-origin-y, center);
     z-index: 1;
 }
 .project-card{
@@ -158,4 +159,13 @@
     .project-text{
         font-size: 14px;
     }
+}
+.project-detail-page .lace{
+    z-index: 3;
+}
+.project-detail-page .back-home{
+    z-index: 4;
+}
+.project-detail-page .project-title{
+    z-index: 3;
 }

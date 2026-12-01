@@ -20,6 +20,12 @@ const projectPositions = [
     235, 236, 237, 238, 239,
 ];
 
+const selectedProjectIndex = projectsWithImages.findIndex(
+    (item) => item.slug === project.slug
+);
+const selectedTilePosition = projectPositions[selectedProjectIndex];
+const zoomOriginX = `${((selectedTilePosition % 25) + 0.5) / 25 * 100}%`;
+const zoomOriginY = `${(Math.floor(selectedTilePosition / 25) + 0.5) / 11 * 100}%`;
 const photoCount = project.imageList.length;
 const slotCount = photoCount === 1 ? 1 : Math.min(6, photoCount-1);
 const photoSlots = project.imageList.slice(0, slotCount);
@@ -27,7 +33,9 @@ const photoSlots = project.imageList.slice(0, slotCount);
 
 <main class="project-detail-page">
     <div class="project-background">
-        <div class="projects-mosaic">
+        <div class="projects-mosaic"
+            style={`--zoom-origin-x: ${zoomOriginX}; --zoom-origin-y: ${zoomOriginY}`}
+        >
             {Array.from({ length: 266 }, (_, i) => {
                 const projectIndex = projectPositions.indexOf(i);
                 const color = ((i*7+Math.floor(i/25)*3)%20)+1;
@@ -36,12 +44,11 @@ const photoSlots = project.imageList.slice(0, slotCount);
                         class="project-tile"
                         style={`--tile-color: var(--tile-${color})`}
                     >
-                        {projectsWithImages[projectIndex].imageList[0] && (
-                            <img
-                                src={projectsWithImages[projectIndex].imageList[0]}
-                                alt=""
-                            />
-                        )}
+                        <img 
+                            src={projectsWithImages[projectIndex].imageList[0]}
+                            data-images={JSON.stringify(projectsWithImages[projectIndex].imageList)}
+                            alt=""
+                        />
                     </div>
                 ) : (
                     <div
@@ -52,6 +59,10 @@ const photoSlots = project.imageList.slice(0, slotCount);
             })}
         </div>
     </div>
+
+    <img class="lace lace-top" src="/lace/top.png" alt=""/>
+    <a href="/" class="back-home">home</a>
+    <h2 class="project-title">projects</h2>
 
     <section
         class="project-card"
@@ -84,7 +95,7 @@ const photoSlots = project.imageList.slice(0, slotCount);
                 </div>
                 <div class="project-links">
                     {project.github && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer> 
+                        <a href={project.github} target="_blank" rel="noopener noreferrer"> 
                             GitHub
                         </a>
                     )}
@@ -142,6 +153,6 @@ const photoSlots = project.imageList.slice(0, slotCount);
             }
             setTimeout(switchImage, 2500 + Math.random() *4000);
         }
-        setTimeout(swtichImage, Math.random() * 5000);
+        setTimeout(switchImage, Math.random() * 5000);
     });
 </script>
