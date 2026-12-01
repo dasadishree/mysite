@@ -421,6 +421,9 @@ a{
     font-family: "Instrument Serif", serif;
     font-style: italic;
     font-size: clamp(48px, 7vw, 90px);
+    -webkit-text-stroke: 3px white;
+    paint-order: stroke fill;
+
 }
 .project-tile{
     appearance: none;
@@ -444,7 +447,7 @@ a{
     object-fit: cover;
     opacity: .35;
     filter: saturate(.45);
-    transition: opacity .3s ease, filter .3s ease;
+    transition: filter .3s ease;
 }
 .projects-mosaic > .tile{
     aspect-ratio: 1 / 1;
