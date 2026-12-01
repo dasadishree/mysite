@@ -1,0 +1,95 @@
+---
+import '../index.css';
+import { projectsWithImages } from '../../data/projects';
+import './project-detail.css';
+
+export function getStaticPaths() {
+    return projectsWithImages.map((project) => ({
+        params: { slug: project.slug },
+        props: { project }
+    }));
+}
+
+const { project } = Astro.props;
+const photoSlots = Array.from({ length: 6 }, (_, i) =>
+    project.imageList[i % Math.max(project.imageList.length, 1)]
+);
+---
+
+<main class="project-page">
+    <a class="back-link" href="/projects">← projects</a>
+    <div class="project-layout">
+        <section class="photo-collage">
+            {photoSlots.map((photo) => (
+                <div class="photo-slot">
+                    {photo && (
+                        <img
+                            class="rotating-photo"
+                            src={photo}
+                            data-images={JSON.stringify(project.imageList)}
+                            alt={`${project.name} project photo`}
+                        />
+                    )}
+                </div>
+            ))}
+        </section>
+
+        <section
+            class="project-description"
+            style={`--detail-color: ${project.tileColor}`}
+        >
+            <div>
+                <p class="project-date">{project.date}</p>
+                <h1>{project.name}</h1>
+                <p class="project-text">{project.description}</p>
+            </div>
+
+            <div class="project-links">
+                {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer">
+                        Github ↗
+                    </a>
+                )}
+                {project.website && (
+                    <a href={project.website} target="_blank" rel="noopener noreferrer">
+                        Website ↗
+                    </a>
+                )}
+                {project.instagram && (
+                    <a href={project.instagram} target="_blank" rel="noopener noreferrer">
+                        Instagram ↗
+                    </a>
+                )}
+                {project.youtube && (
+                    <a href={project.youtube} target="_blank" rel="noopener noreferrer">
+                        YouTube ↗
+                    </a>
+                )}
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+    document.querySelectorAll<HTMLImageElement>('.rotating-photo').forEach((img) => {
+        const images: string[] = JSON.parse(img.dataset.images || '[]');
+        if(images.length < 2) return;
+        let currentIndex = images.indexOf(img.src.replace(window.location.origin, ''));
+        if(currentIndex < 0) currentIndex = 0;
+        images.forEach((src) => {
+            const preload = new Image();
+            preload.src = src;
+        });
+
+        function switchImage() {
+            let nextIndex = currentIndex;
+            while(nextIndex === currentIndex) {
+                nextIndex = Math.floor(Math.random() * images.length);
+            }
+            img.src = images[nextIndex];
+            currentIndex = nextIndex;
+            setTimeout(switchImage, 2500+Math.random()*4000);
+        }
+        setTimeout(switchImage, Math.random()*5000);
+    });
+</script>

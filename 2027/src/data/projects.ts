@@ -187,7 +187,15 @@ export const projects = [
         }
 ];
 
-export const projectsWithImages = projects.map((project) => {
+const projectPositions = [
+    135, 136, 137, 138, 139,
+    160, 161, 162, 163, 164, 
+    185, 186, 187, 188, 189,
+    210, 211, 212, 213, 214, 
+    235, 236, 237, 238, 239,
+];
+
+export const projectsWithImages = projects.map((project, index) => {
     const folderPath = join(process.cwd(), 'public', project.images);
     const imageFiles = existsSync(folderPath)
         ? readdirSync(folderPath).filter(file =>
@@ -195,8 +203,16 @@ export const projectsWithImages = projects.map((project) => {
         )
         : [];
     
-    return{
+    const position = projectPositions[index];
+    const color = ((position * 7 + Math.floor(position / 25) * 3) % 20) + 1;
+    const slug = project.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    return {
         ...project,
+        slug,
+        tileColor: `var(--tile-${color})`,
         imageList: imageFiles.map(file => `/${project.images}/${file}`)
     };
 });

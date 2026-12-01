@@ -24,10 +24,10 @@ import { projects, projectsWithImages } from '../data/projects';
                     const projectIndex = projectPositions.indexOf(i);
                     const color = ((i*7+Math.floor(i/25)*3)%20)+1;
                     return projectIndex !== -1 ? (
-                        <button
+                        <a
                             class="project-tile"
-                            data-project-index={projectIndex}
-                            aria-label={`View ${projects[projectIndex].name}`}
+                            href={`/projects/${projectsWithImages[projectIndex].slug}`}
+                            aria-label={`View ${projectsWithImages[projectIndex].name}`}
                             style={`--tile-color: var(--tile-${color})`}
                         >
                             <img
@@ -35,7 +35,7 @@ import { projects, projectsWithImages } from '../data/projects';
                                 data-images={JSON.stringify(projectsWithImages[projectIndex].imageList)}
                                 alt={projectsWithImages[projectIndex].name}
                             />
-                        </button>
+                        </a>
                     ) : (
                         <div
                             class="tile"
