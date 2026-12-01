@@ -1,98 +1,161 @@
-.project-page{
-    min-height: 100vh;
-    padding: 35px 5%;
+.project-detail-page{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+.project-background{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+.project-background .projects-mosaic{
+    animation: none;
+    transform: none;
+    z-index: 1;
+}
+.project-card{
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 88vw;
+    height: 82vh;
+    height: 82svh;
+    max-width: 1450px;
+    box-sizing: border-box;
+    padding: clamp(20px, 3vw, 45px);
+    background: var(--detail-color);
+    border-radius: 18px;
+    box-shadow: 0 12px 45px rgba(45, 35, 65, 0.2);
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
 }
 .back-link{
-    color: #777;
-    text-decoration: none;
-    font-size: 14px;
-    margin-bottom: 25px;
-    width: fit-content;
+    align-self: flex-start;
+    color: #51465f;
+    font-family: "Instrument Serif", serif;
+    font-size: 17px;
+    text-decoration: underline;
+    font-size: 17px;
+    margin-bottom: 20px;
 }
 .back-link:hover{
     color: #222;
 }
-.project-layout{
+.project-card-content{
     flex: 1;
+    min-height: 0;
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 28px;
-    min-height: 650px;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(20px, 3vw, 45px);
 }
-.photo-collage{
+.project-photo-grid{
+    min-width: 0;
+    min-height: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(3, 1fr);
-    gap: 12px;
-    min-height: 600px;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 10px;
 }
-.photo-slot{
+.project-photo{
+    min-width: 0;
+    min-height: 0;
     overflow: hidden;
-    border-radius: 5px;
-    background: #eee;
-    min-height: 150px;
+    background: rgba(255, 255, 255, 0.25);
 }
-.photo-slot:nth-child(1){
-    grid-row: span 2;
-}
-.photo-slot img{
+.project-photo img{
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
 }
-.project-description{
-    background: var(--detail-color);
-    border-radius: 5px;
-    padding: 45px;
+.photo-1{
+    grid-row: span 2;
+}
+.photo-4{
+    grid-column: span 2;
+}
+.no-photos{
+    grid-column: 1/-1;
+    grid-row: 1/-1;
+    display: grid;
+    place-items: center;
+    font-family: "Instrument Serif", serif;
+    font-size: 24px;
+    color: "#51465f";
+}
+.project-info{
+    min-width: 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 500px;
-    box-sizing: border-box;
+    color: #40364f;
+}
+.project-info-main{
+    min-height: 0;
 }
 .project-date{
-    font-size: 13px;
-    opacity: 0.65;
-    margin-bottom: 18px;
+    font-family: "Instrument Serif", serif;
+    font-size: 16px;
+    margin: 0 0 14px;
+    opacity: 0.75;
 }
-.project-description h1 {
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(38px, 5vw, 64px);
+.project-info h1{
+    margin: 0 0 20px;
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(30px, 3.5vw, 55px);
     font-weight: 400;
     line-height: 1.05;
-    margin: 0 0 25px;
+    white-space: normal;
+    color: #40364f;
+    -webkit-text-stroke: 0;
+    filter: none;
 }
 .project-text{
-    font-size: 15px;
-    line-height: 1.8;
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(15px, 1.25vw, 19px);
+    line-height: 1.55;
+    margin: 0;
     white-space: pre-line;
 }
 .project-links{
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 40px;
+    gap: 12px 22px;
+    margin-top: 25px;
 }
 .project-links a{
-    color: inherit;
-    font-size: 13px;
+    color: #51465f;
+    font-family: "Instrument Serif", serif;
+    font-size: 17px;
     text-decoration: none;
     border-bottom: 1px solid currentColor;
-    padding-bottom: 4px;
+    padding-bottom: 3px;
 }
 @media(max-width: 750px) {
-    .project-layout{
+    .project-card{
+        width: 94vw;
+        height: 90svh;
+        padding: 18px;
+    }
+    .project-card-content{
         grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 18px;
     }
-    .photo-collage{
-        min-height: 450px;
+    .project-photo-grid{
+        grid-template-rows: repeat(2, minmax(0, 1fr));
     }
-    .project-description{
-        min-height: 400px;
-        padding: 30px;
+    .project-info h1{
+        font-size: 32px;
+    }
+    .project-text{
+        font-size: 14px;
     }
 }

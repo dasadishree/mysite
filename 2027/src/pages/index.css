@@ -414,7 +414,7 @@ a{
 .project-title{
     position: absolute;
     z-index: 3;
-    top: 0%;
+    top: 5%;
     right: 6%;
     margin: 0;
     color: #8580A7;
@@ -510,4 +510,25 @@ a{
     color: white;
     font-size: 30px;
     cursor: pointer;
+}
+.back-home{
+    position: absolute;
+    z-index: 4;
+    top: 10%;
+    left: 2%;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 400;
+    color: white;
+    text-decoration: none;
+    background: rgba(240, 204, 251, 0.75);
+    border: 1px solid rgba(133, 128, 167, 0.25);
+    -webkit-text-stroke: 0.5px white;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.back-home:hover{
+    background: #8580A7;
+    transform: translateY(-2px);
 }
