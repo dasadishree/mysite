@@ -7,6 +7,12 @@ import { projects, projectsWithImages } from '../data/projects';
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <title>Projects</title>
+
+        <script is:inline>
+            if(new URLSearchParams(window.location.search).has('return')){
+                document.documentElement.classList.add('returning-to-projects');
+            }
+        </script>
     </head>
 
     <body>

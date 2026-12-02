@@ -23,25 +23,32 @@ const projectPositions = [
 const selectedProjectIndex = projectsWithImages.findIndex(
     (item) => item.slug === project.slug
 );
-const selectedTilePosition = projectPositions[selectedProjectIndex];
-const zoomOriginX = `${((selectedTilePosition % 25) + 0.5) / 25 * 100}%`;
-const zoomOriginY = `${(Math.floor(selectedTilePosition / 25) + 0.5) / 11 * 100}%`;
+
+const hex = project.tileColor.replace('#', '');
+const r = parseInt(hex.substring(0, 2), 16);
+const g = parseInt(hex.substring(2, 4), 16);
+const b = parseInt(hex.substring(4, 6), 16);
+const textColor = (0.299 * r + 0.587 * g + 0.114 * b) > 150
+    ? '#40364f'
+    : "#ffffff";
+
 const photoCount = project.imageList.length;
 const slotCount = photoCount === 1 ? 1 : Math.min(6, photoCount-1);
 const photoSlots = project.imageList.slice(0, slotCount);
 ---
 
-<main class="project-detail-page">
+<main class="project-detail-page"
+    data-project-index={selectedProjectIndex}
+>
     <div class="project-background">
-        <div class="projects-mosaic"
-            style={`--zoom-origin-x: ${zoomOriginX}; --zoom-origin-y: ${zoomOriginY}`}
-        >
+        <div class="projects-mosaic">
             {Array.from({ length: 266 }, (_, i) => {
                 const projectIndex = projectPositions.indexOf(i);
                 const color = ((i*7+Math.floor(i/25)*3)%20)+1;
                 return projectIndex !== -1 ? (
                     <div
                         class="project-tile"
+                        data-project-index={projectIndex}
                         style={`--tile-color: var(--tile-${color})`}
                     >
                         <img 
@@ -66,7 +73,7 @@ const photoSlots = project.imageList.slice(0, slotCount);
 
     <section
         class="project-card"
-        style={`--detail-color: ${project.tileColor}`}
+        style={`--detail-color: ${project.tileColor}; --detail-text: ${textColor}`}
     >
         <a class="back-link" href="/projects">back to projects</a>
         <div class="project-card-content">
@@ -154,5 +161,50 @@ const photoSlots = project.imageList.slice(0, slotCount);
             setTimeout(switchImage, 2500 + Math.random() *4000);
         }
         setTimeout(switchImage, Math.random() * 5000);
+    });
+
+    const backLink = document.querySelector<HTMLAnchorElement>('.back-link');
+    const projectCard = document.querySelector<HTMLElement>('.project-card');
+    backLink?.addEventListener('click', (event) => {
+        event.preventDefault();
+        if(!projectCard) return;
+        const selectedIndex = document.querySelector<HTMLElement>(
+            '.project-detail-page'
+        )?.dataset.projectIndex;
+
+        const targetTile = document.querySelector<HTMLElement>(
+            `[data-project-index="${selectedIndex}"]`
+        );
+        if(!targetTile) {
+            window.location.href = '/projects?return=1';
+            return;
+        }
+        const cardRect = projectCard.getBoundingClientRect();
+        const tileRect = targetTile.getBoundingClientRect();
+        const dx = tileRect.left;
+        const dy = tileRect.top;
+        const scaleX = tileRect.width / cardRect.width;
+        const scaleY = tileRect.height / cardRect.height;
+
+        projectCard.style.position = 'fixed';
+        projectCard.style.left = '0px';
+        projectCard.style.top = '0px';
+        projectCard.style.width = `${cardRect.width}px`;
+        projectCard.style.height = `${cardRect.height}px`;
+        projectCard.style.margin = '0';
+        projectCard.style.transform = `translate(${cardRect.left}px, ${cardRect.top}px)`;
+        projectCard.style.transformOrigin = 'top left';
+        projectCard.style.transition = 'none';
+
+        projectCard.getBoundingClientRect();
+
+        requestAnimationFrame(() => {
+            projectCard.style.transition = 'transform 0.7s cubic-bezier(.2, .7, .2, 1)';
+            projectCard.style.transform = `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`;
+        });
+
+        setTimeout(() => {
+            window.location.href = '/projects?return=1';
+        }, 700);
     });
 </script>

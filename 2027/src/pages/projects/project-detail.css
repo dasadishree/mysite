@@ -15,7 +15,7 @@
 .project-background .projects-mosaic{
     animation: none;
     transform: scale(4.5);
-    transform-origin: var(--zoom-origin-x, center) var(--zoom-origin-y, center);
+    transform-origin: center center;
     z-index: 1;
 }
 .project-card{
@@ -38,7 +38,7 @@
 }
 .back-link{
     align-self: flex-start;
-    color: #51465f;
+    color: var(--detail-text);
     font-family: "Instrument Serif", serif;
     font-size: 17px;
     text-decoration: underline;
@@ -88,7 +88,7 @@
     place-items: center;
     font-family: "Instrument Serif", serif;
     font-size: 24px;
-    color: "#51465f";
+    color: var(--detail-text);
 }
 .project-info{
     min-width: 0;
@@ -96,7 +96,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    color: #40364f;
+    color: var(--detail-text);
 }
 .project-info-main{
     min-height: 0;
@@ -114,7 +114,7 @@
     font-weight: 400;
     line-height: 1.05;
     white-space: normal;
-    color: #40364f;
+    color: var(--detail-text);
     -webkit-text-stroke: 0;
     filter: none;
 }
@@ -132,7 +132,7 @@
     margin-top: 25px;
 }
 .project-links a{
-    color: #51465f;
+    color: var(--detail-text);
     font-family: "Instrument Serif", serif;
     font-size: 17px;
     text-decoration: none;

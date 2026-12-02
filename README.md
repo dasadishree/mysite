@@ -2,7 +2,14 @@
 view at https://dasadishree.me
 https://www.figma.com/design/UJMQ5FoyLsqJP57eIJkOEG/my-website?node-id=0-1&p=f&t=9Zd2lWCXnlrWIOGv-0 design
 update!!! new version
+
 - to do: like the whole thing
+- white outline and style the project card
+- images instead of instagram githb etc word
+- add the freezefeds
+- project car dzoom out (might ai this bc i am struggling)
+- fix images re-loading when u click card and go back to projects
+- contact footer and make cotnact link to contact
 - also want to make old site versions visible at dasadishree.me/2025 and etc?? or maybe not ill see
 
 color square palletes colors for the squares in the background:

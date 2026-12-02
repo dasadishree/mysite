@@ -553,3 +553,8 @@ a{
     object-fit: cover;
     opacity: 0.35;
 }
+.returning-to-projects .projects-mosaic{
+    animation: none;
+    transform: scale(4.5);
+    transform-origin: center center;
+}
