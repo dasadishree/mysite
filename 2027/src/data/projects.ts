@@ -10,6 +10,14 @@ export const projects = [
             instagram: 'https://instagram.com/techfluences'
         },
         {
+            name: 'Freeze Feds (Snowglobe)',
+            images: 'projectphotos/snowglobe',
+            date: 'November 2026',
+            description: 'Competed in an all-girls hackathon, Snowglobe, in SF at Notion HQ. Made a game called Freeze Feds where you throw snowballs at CEOs and won 3rd place! Also got to meet NASA astronaut Wendy Lawrence.',
+            github: 'https://github.com/emilyahmad/the-freeze-feds',
+            website: 'https://snowglobe.hackclub.com',
+        },
+        {
             name: 'Herricks Connected (& other volunteering)',
             images: 'projectphotos/volunteering',
             date: "August 2024 - June 2027",

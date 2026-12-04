@@ -33,8 +33,10 @@ const textColor = (0.299 * r + 0.587 * g + 0.114 * b) > 150
     : "#ffffff";
 
 const photoCount = project.imageList.length;
-const slotCount = photoCount === 1 ? 1 : Math.min(6, photoCount-1);
-const photoSlots = project.imageList.slice(0, slotCount);
+const slotCount = Math.min(3, photoCount);
+const photoSlots = [...project.imageList]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, slotCount);
 ---
 
 <main class="project-detail-page"
@@ -131,10 +133,9 @@ const photoSlots = project.imageList.slice(0, slotCount);
     const photoImages = Array.from(
         document.querySelectorAll<HTMLImageElement>('.rotating-photo')
     );
-
-    photoImages.forEach((img) => {
+    photoImages.forEach((img, i) => {
         const images: string[] = JSON.parse(img.dataset.images || '[]');
-        if(images.length < 2) return;
+        if(images.length <= photoImages.length) return;
         images.forEach((src) => {
             const preload = new Image();
             preload.src = src;
@@ -158,9 +159,10 @@ const photoSlots = project.imageList.slice(0, slotCount);
                 ];
                 img.src = next;
             }
-            setTimeout(switchImage, 2500 + Math.random() *4000);
         }
-        setTimeout(switchImage, Math.random() * 5000);
+        setTimeout(() => {
+            setInterval(switchImage, 3000);
+        }, i*750);
     });
 
     const backLink = document.querySelector<HTMLAnchorElement>('.back-link');
