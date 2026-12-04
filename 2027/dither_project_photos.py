@@ -35,7 +35,7 @@ def rgb_to_oklab(rgb):
 
 def make_popularity_palette(image, count=32):
     sample = image.copy()
-    sample.thumbnail((256, 256), Image.Resampling.LANCZ0S)
+    sample.thumbnail((256, 256), Image.Resampling.LANCZOS)
     rgba = np.asarray(sample.convert("RGBA"), dtype=np.uint8)
     pixels = rgba.reshape(-1, 4)
     pixels = pixels[pixels[:, 3] > 127, :3]
@@ -76,7 +76,7 @@ def make_popularity_palette(image, count=32):
 def bayer_dither(image, palette):
     rgba=np.asarray(image.convert("RGBA"), dtype=np.uint8).copy()
     height, width = rgba.shape[:2]
-    x_thresholds = BAYER[np.arrange(height)[:, None] % 4, np.arrange(width)[None, :] % 4]
+    x_thresholds = BAYER[np.arange(height)[:, None] % 4, np.arange(width)[None, :] % 4]
     for y in range(height):
         rgb = rgba[y, :, :3].astype(np.int16)
         adjusted = np.clip(rgb + 128 - x_thresholds[y, :, None], 0, 255)
