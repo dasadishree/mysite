@@ -4,8 +4,6 @@ https://www.figma.com/design/UJMQ5FoyLsqJP57eIJkOEG/my-website?node-id=0-1&p=f&t
 update!!! new version
 
 - to do: like the whole thing
-- white outline and style the project card
-- images instead of instagram githb etc word
 - add the freezefeds
 - project car dzoom out (might ai this bc i am struggling)
 - fix images re-loading when u click card and go back to projects

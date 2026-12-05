@@ -169,6 +169,23 @@
         font-size: 14px;
     }
 }
+.project-detail-page.is-zooming-home .project-card{
+    animation: card-zoom-out 1.25s cubic-bezier(.2, .7, .2, 1) forwards;
+    pointer-events: none;
+}
+@keyframes card-zoom-out{
+    0%{
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    72%{
+        opacity: 1;
+    }
+    100%{
+        transform: translate(-50%, -50%) scale(0.22);
+        opacity: 0;
+    }
+}
 .project-detail-page .lace{
     z-index: 3;
 }

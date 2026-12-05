@@ -39,6 +39,17 @@ const photoSlots = [...project.imageList]
     .slice(0, slotCount);
 ---
 
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{project.name}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+</head>
+<body>
 <main class="project-detail-page"
     data-project-index={selectedProjectIndex}
 >
@@ -54,9 +65,9 @@ const photoSlots = [...project.imageList]
                         style={`--tile-color: var(--tile-${color})`}
                     >
                         <img 
-                            src={projectsWithImages[projectIndex].imageList[0]}
-                            data-images={JSON.stringify(projectsWithImages[projectIndex].imageList)}
+                            src={projectsWithImages[projectIndex].thumbList[0]}
                             alt=""
+                            decoding="async"
                         />
                     </div>
                 ) : (
@@ -69,7 +80,7 @@ const photoSlots = [...project.imageList]
         </div>
     </div>
 
-    <img class="lace lace-top" src="/lace/top.png" alt=""/>
+    <img class="lace lace-top" src="/lace/top.webp" alt="" decoding="async"/>
     <a href="/" class="back-home">home</a>
     <h2 class="project-title">projects</h2>
 
@@ -87,6 +98,7 @@ const photoSlots = [...project.imageList]
                             src={photo}
                             data-images={JSON.stringify(project.imageList)}
                             alt={`${project.name} project photo`}
+                            decoding="async"
                         />
                     </div>
                 ))}
@@ -143,18 +155,19 @@ const photoSlots = [...project.imageList]
 </main>
 
 <script>
+    import { zoomOutToHome } from '../../scripts/zoom-home';
+
+    document.querySelector('.back-home')?.addEventListener('click', zoomOutToHome);
+
     const photoImages = Array.from(
         document.querySelectorAll<HTMLImageElement>('.rotating-photo')
     );
     photoImages.forEach((img, i) => {
         const images: string[] = JSON.parse(img.dataset.images || '[]');
         if(images.length <= photoImages.length) return;
-        images.forEach((src) => {
-            const preload = new Image();
-            preload.src = src;
-        });
 
         function switchImage() {
+            if(document.hidden) return;
             const currentPath = new URL(img.src).pathname;
             const displayed = new Set(
                 photoImages
@@ -223,3 +236,5 @@ const photoSlots = [...project.imageList]
         }, 700);
     });
 </script>
+</body>
+</html>

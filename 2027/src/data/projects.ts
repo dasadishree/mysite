@@ -1,5 +1,14 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+
+function listImages(dir: string) {
+    const folderPath = join(process.cwd(), 'public', dir);
+    if (!existsSync(folderPath)) return [];
+    return readdirSync(folderPath)
+        .filter((file) => /\.(png|jpe?g|webp|gif|avif)$/i.test(file))
+        .sort((a, b) => a.localeCompare(b))
+        .map((file) => `/${dir}/${encodeURIComponent(file)}`.replace(/%2F/g, '/'));
+}
 export const projects = [
         {
             name: 'Techfluences',
@@ -204,13 +213,13 @@ const projectPositions = [
 ];
 
 export const projectsWithImages = projects.map((project, index) => {
-    const folderPath = join(process.cwd(), 'public', project.images);
-    const imageFiles = existsSync(folderPath)
-        ? readdirSync(folderPath).filter(file =>
-            /\.(png|jpe?g|webp|gif|avif)$/i.test(file)
-        )
-        : [];
-    
+    const folderName = project.images.split('/').pop() ?? '';
+    const imageList = listImages(`projectphotos-web/${folderName}`);
+    const thumbList = listImages(`projectphotos-thumbs/${folderName}`);
+    const originals = listImages(project.images);
+    const photos = imageList.length > 0 ? imageList : originals;
+    const thumbs = thumbList.length > 0 ? thumbList : photos;
+
     const position = projectPositions[index];
     const color = ((position * 7 + Math.floor(position / 25) * 3) % 20) + 1;
     const slug = project.name
@@ -221,6 +230,7 @@ export const projectsWithImages = projects.map((project, index) => {
         ...project,
         slug,
         tileColor: `var(--tile-${color})`,
-        imageList: imageFiles.map(file => `/${project.images}/${file}`)
+        imageList: photos,
+        thumbList: thumbs
     };
 });

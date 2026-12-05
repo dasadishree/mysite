@@ -7,6 +7,9 @@ import { projects, projectsWithImages } from '../data/projects';
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <title>Projects</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+        <link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
 
         <script is:inline>
             if(new URLSearchParams(window.location.search).has('return')){
@@ -37,9 +40,12 @@ import { projects, projectsWithImages } from '../data/projects';
                             style={`--tile-color: var(--tile-${color})`}
                         >
                             <img
-                                src={projectsWithImages[projectIndex].imageList[0]}
-                                data-images={JSON.stringify(projectsWithImages[projectIndex].imageList)}
+                                src={projectsWithImages[projectIndex].thumbList[0]}
+                                data-images={JSON.stringify(projectsWithImages[projectIndex].thumbList)}
+                                data-full={projectsWithImages[projectIndex].imageList[0]}
                                 alt={projectsWithImages[projectIndex].name}
+                                decoding="async"
+                                fetchpriority="low"
                             />
                         </a>
                     ) : (
@@ -51,7 +57,7 @@ import { projects, projectsWithImages } from '../data/projects';
                 })}
             </div>
 
-            <img class="lace lace-top" src="/lace/top.png" alt=""/>
+            <img class="lace lace-top" src="/lace/top.webp" alt="" decoding="async"/>
             <h2 class="project-title">projects</h2>
 
             <div class="project-detail" id="project-detail">
@@ -69,47 +75,76 @@ import { projects, projectsWithImages } from '../data/projects';
         </section>
 
         <script>
-            document.querySelectorAll<HTMLImageElement>('.project-tile img[data-images]').forEach((img) => {
+            import { zoomOutToHome } from '../scripts/zoom-home';
+
+            document.querySelector('.back-home')?.addEventListener('click', zoomOutToHome);
+
+            const slideshow = Array.from(
+                document.querySelectorAll<HTMLImageElement>('.project-tile img[data-images]')
+            ).flatMap((img) => {
                 const images: string[] = JSON.parse(img.dataset.images || '[]');
-                if(images.length < 2) return;
-                let currentIndex = 0;
-                function switchImage() {
-                    let nextIndex = currentIndex;
-                    while(nextIndex === currentIndex) {
-                        nextIndex = Math.floor(Math.random() * images.length);
-                    }
-                    img.src = images[nextIndex];
-                    currentIndex = nextIndex;
-                    setTimeout(switchImage, 2000+Math.random() * 4000);
-                }
-                setTimeout(switchImage, Math.random() * 6000);
+                return images.length > 1 ? [{ img, images, index: 0 }] : [];
             });
+            let slideshowCursor = 0;
+            function advanceSlideshow() {
+                if(slideshow.length > 0 && !document.hidden){
+                    const item = slideshow[slideshowCursor % slideshow.length];
+                    slideshowCursor += 1;
+                    let nextIndex = item.index;
+                    while(nextIndex === item.index){
+                        nextIndex = Math.floor(Math.random() * item.images.length);
+                    }
+                    item.index = nextIndex;
+                    item.img.src = item.images[nextIndex];
+                }
+                window.setTimeout(advanceSlideshow, 950);
+            }
+            if(slideshow.length > 0){
+                window.setTimeout(advanceSlideshow, 1400);
+            }
 
             document.querySelectorAll<HTMLAnchorElement>('.project-tile').forEach((tile) => {
+                const preloadFull = () => {
+                    const full = tile.querySelector('img')?.dataset.full;
+                    if(!full || tile.dataset.preloaded === full) return;
+                    tile.dataset.preloaded = full;
+                    const preload = new Image();
+                    preload.decoding = 'async';
+                    preload.src = full;
+                };
+                tile.addEventListener('pointerenter', preloadFull, { once: true });
+                tile.addEventListener('pointerdown', preloadFull);
                 tile.addEventListener('click', (event) => {
+                    if(document.documentElement.dataset.zooming === '1'){
+                        event.preventDefault();
+                        return;
+                    }
                     event.preventDefault();
                     const tileRect = tile.getBoundingClientRect();
+                    const targetWidth = window.innerWidth * 0.88;
+                    const targetHeight = window.innerHeight * 0.82;
+                    const targetLeft = (window.innerWidth - targetWidth) / 2;
+                    const targetTop = (window.innerHeight - targetHeight) / 2;
                     const card = document.createElement('div');
                     card.className = 'tile-expansion';
                     const tileImage = tile.querySelector('img');
                     if(tileImage){
                         const image = document.createElement('img');
-                        image.src = tileImage.src;
+                        image.src = tileImage.dataset.full || tileImage.currentSrc || tileImage.src;
+                        image.alt = '';
+                        image.decoding = 'async';
                         card.appendChild(image);
                     }
-                    document.querySelector('.projects-section')?.appendChild(card);
-                    const targetWidth = window.innerWidth * 0.88;
-                    const targetHeight = window.innerHeight * 0.82;
-                    card.style.left = `${tileRect.left}px`;
-                    card.style.top = `${tileRect.top}px`;
-                    card.style.width = `${tileRect.width}px`;
-                    card.style.height = `${tileRect.height}px`;
+                    card.style.width = `${targetWidth}px`;
+                    card.style.height = `${targetHeight}px`;
                     card.style.background = getComputedStyle(tile).backgroundColor;
+                    card.style.transition = 'none';
+                    card.style.transform = `translate(${tileRect.left}px, ${tileRect.top}px) scale(${tileRect.width / targetWidth}, ${tileRect.height / targetHeight})`;
+                    document.querySelector('.projects-section')?.appendChild(card);
+                    card.getBoundingClientRect();
                     requestAnimationFrame(() => {
-                        card.style.left = `${(window.innerWidth - targetWidth) / 2}px`;
-                        card.style.top = `${(window.innerHeight - targetHeight) / 2}px`;
-                        card.style.width = `${targetWidth}px`;
-                        card.style.height = `${targetHeight}px`;
+                        card.style.transition = 'transform 0.85s cubic-bezier(.2, .7, .2, 1), border-radius 0.85s ease';
+                        card.style.transform = `translate(${targetLeft}px, ${targetTop}px) scale(1)`;
                         card.style.borderRadius = '18px';
                     });
                     setTimeout(() => {

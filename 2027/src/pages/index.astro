@@ -28,6 +28,17 @@ const aboutPhotos = readdirSync('public/aboutphotos')
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <title>Adishree Das</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+        <link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+        <script is:inline>
+            try {
+                if(sessionStorage.getItem('arrived-from-zoom')){
+                    sessionStorage.removeItem('arrived-from-zoom');
+                    document.documentElement.classList.add('arrived-from-zoom');
+                }
+            } catch (e) {}
+        </script>
     </head>
     <body>
         <main class="start-screen">
@@ -44,13 +55,15 @@ const aboutPhotos = readdirSync('public/aboutphotos')
             </div>
             <img
                 class="lace lace-top"
-                src="/lace/top.png"
+                src="/lace/top.webp"
                 alt=""
+                decoding="async"
             />
             <img
                 class="lace lace-bottom"
-                src="/lace/bottom.png"
+                src="/lace/bottom.webp"
                 alt=""
+                decoding="async"
             />
             <section class="introduction">
                 <div class="hello">hi i'm</div>
@@ -62,6 +75,8 @@ const aboutPhotos = readdirSync('public/aboutphotos')
                     src={initialPhoto}
                     data-photos={JSON.stringify(photos)}
                     alt="Adishree Das"
+                    decoding="async"
+                    fetchpriority="high"
                 />
             </div>
         </main>
@@ -78,8 +93,8 @@ const aboutPhotos = readdirSync('public/aboutphotos')
                     );
                 })}
             </div>
-            <img class="lace lace-top" src="/lace/top.png" alt=""/>
-            <img class="lace lace-bottom" src="/lace/bottom.png" alt=""/>
+            <img class="lace lace-top" src="/lace/top.webp" alt="" decoding="async"/>
+            <img class="lace lace-bottom" src="/lace/bottom.webp" alt="" decoding="async"/>
             <h2 class="about-title">about</h2>
             <div class="about-photos">
                 {aboutPhotos.slice(0,4).map((photo, i) => (
@@ -89,6 +104,8 @@ const aboutPhotos = readdirSync('public/aboutphotos')
                             alt={photo.caption}
                             class="about-photo-image"
                             data-photos={JSON.stringify(aboutPhotos)}
+                            decoding="async"
+                            loading="lazy"
                         />
                         <div class="photo-caption">{photo.caption}</div>
                     </div>
@@ -228,6 +245,7 @@ const aboutPhotos = readdirSync('public/aboutphotos')
                 let currentIndex = photos.indexOf(image.getAttribute('src'));
                 if(photos.length > 1) {
                     setInterval(() => {
+                        if(document.hidden) return;
                         currentIndex = (currentIndex + 1) % photos.length;
                         image.src = photos[currentIndex];
                     }, 3000);
@@ -244,6 +262,7 @@ const aboutPhotos = readdirSync('public/aboutphotos')
                 if(aboutPhotoData.length <= aboutImages.length) return;
                 setTimeout(() => {
                     setInterval(() => {
+                        if(document.hidden) return;
                         const usedByOthers = new Set(
                             currentPhotos.filter((_, index) => index !== i)
                         );
