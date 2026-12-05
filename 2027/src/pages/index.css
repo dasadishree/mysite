@@ -28,7 +28,6 @@ html,body{
 }
 
 body{
-    margin: 0;
     min-height: 100vh;
     background: linear-gradient(
         to bottom,
@@ -458,60 +457,10 @@ a{
     opacity: 0.7;
     filter: saturate(.7);
 }
-.project-detail{
-    position: absolute;
-    z-index: 5;
-    top: 19%;
-    right: 5%;
-    width: 42%;
-    height: 67%;
-    box-sizing: border-box;
-    padding: 28px;
-    display: none;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 22px;
-    border-radius: 28px;
-    background: rgba(133, 128, 167, .88);
-    color: white;
-    box-shadow: 0 8px 30px rgba(60,45,90,.15);
-}
-.project-detail.active{
-    display: grid;
-}
-.project-detail > img{
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 15px;
-}
-.project-info h3{
-    font-family: "Instrument Serif", serif;
-    font-size: 32px;
-    margin: 0 0 12px;
-}
 .project-info p{
     font-family: "Instrument Serif", serif;
     font-size: 18px;
     line-height: 1.5;
-}
-.project-links{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-.project-links a{
-    color: white;
-}
-.project-close{
-    position: absolute;
-    top: 10px;
-    right: 16px;
-    border: none;
-    background: none;
-    color: white;
-    font-size: 30px;
-    cursor: pointer;
 }
 .back-home{
     position: absolute;

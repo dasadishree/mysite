@@ -44,7 +44,6 @@
     font-family: "Instrument Serif", serif;
     font-size: 17px;
     text-decoration: underline;
-    font-size: 17px;
     margin-bottom: 20px;
 }
 .back-link:hover{
@@ -80,9 +79,6 @@
 }
 .photo-1{
     grid-row: span 2;
-}
-.photo-4{
-    grid-column: span 2;
 }
 .no-photos{
     grid-column: 1/-1;
