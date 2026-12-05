@@ -136,16 +136,12 @@
 }
 .project-links a{
     color: var(--detail-text);
-    font-family: "Instrument Serif", serif;
-    font-size: 17px;
-    text-decoration: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
     border: 1px solid currentColor;
-    border-radius: 999px;
-    padding: 7px 16px;
-    text-decoration: none;
-    border-bottom: 1px solid currentColor;
-    border-radius: 999px;
-    padding: 7px 16px;
+    border-radius: 50%;
     transition: background 0.2s ease, transform 0.2s ease;
 }
 .project-links a:hover{
