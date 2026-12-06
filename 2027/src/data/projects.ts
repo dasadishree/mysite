@@ -204,13 +204,10 @@ export const projects = [
         }
 ];
 
-const projectPositions = [
-    135, 136, 137, 138, 139,
-    160, 161, 162, 163, 164, 
-    185, 186, 187, 188, 189,
-    210, 211, 212, 213, 214, 
-    235, 236, 237, 238, 239,
-];
+export const projectPositions = Array.from(
+    { length: projects.length },
+    (_, index) => 135 + Math.floor(index / 5) * 25 + (index % 5)
+);
 
 export const projectsWithImages = projects.map((project, index) => {
     const folderName = project.images.split('/').pop() ?? '';

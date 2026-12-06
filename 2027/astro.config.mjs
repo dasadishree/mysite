@@ -9,12 +9,6 @@ export default defineConfig({
                     '**/.venv-dither/**'
                 ]
             }
-        },
-        optimizeDeps: {
-            entries: [
-                'src/pages/**/*.astro',
-                'src/scripts/**/*.ts'
-            ]
         }
     }
 });

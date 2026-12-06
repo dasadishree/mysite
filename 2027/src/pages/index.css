@@ -470,18 +470,44 @@ a{
     padding: 8px 20px;
     border-radius: 999px;
     font-family: "Instrument Serif", serif;
-    font-size: clamp(20px, 2vw, 28px);
+    font-size: clamp(25px, 4vw, 30px);
     font-weight: 400;
-    color: white;
+    color: purple;
     text-decoration: none;
     background: rgba(240, 204, 251, 0.75);
     border: 1px solid rgba(133, 128, 167, 0.25);
-    -webkit-text-stroke: 0.5px white;
+    -webkit-text-stroke: 0.5px purple;
     transition: background 0.2s ease, transform 0.2s ease;
 }
 .back-home:hover{
     background: #8580A7;
     transform: translateY(-2px);
+    color: white;
+    -webkit-text-stroke: 0.5px white;
+}
+.projects-button{
+    position: absolute;
+    z-index: 4;
+    top: 10%;
+    right: 2%;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 400;
+    color: purple;
+    text-decoration: none;
+    background: rgba(240, 204, 251, 0.75);
+    border: 1px solid rgba(133, 128, 167, 0.25);
+    -webkit-text-stroke: 0.5px purple;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.projects-button:hover{
+    background: #8580A7;
+    transform: translateY(-2px);
+    color: white;
+    -webkit-text-stroke: 0.5px white;
 }
 .tile-expansion{
     position: fixed;

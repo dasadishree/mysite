@@ -8,7 +8,7 @@ import projectsData from '../data/projects.json';
     <div class="cyberImage">
         <img src={projectsbg.src} alt="cyber background"> 
     </div>
-    <img src="/projects/projectstitle.png" alt="projects" class="projects-title-img">
+    <img src={`${import.meta.env.BASE_URL}projects/projectstitle.png`} alt="projects" class="projects-title-img">
     <h1 align="center" class="caption">click on the projects to see more info, links, pictures, etc!</h1>
     <div class="projectImages">
         {projectsData.projects.map((project, index) => {
@@ -18,7 +18,7 @@ import projectsData from '../data/projects.json';
                     data-project-index={index}
                     data-project-data={JSON.stringify(project)}
                 >
-                    <img src={`/projects/${project.image}`} alt={project.subheading || "Project"} />
+                    <img src={`${import.meta.env.BASE_URL}projects/${project.image}`} alt={project.subheading || "Project"} />
                 </div>
             );
         })}

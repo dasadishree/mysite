@@ -1,6 +1,6 @@
 ---
 import './index.css';
-import { projectsWithImages } from '../data/projects';
+import { projectsWithImages, projectPositions } from '../data/projects';
 ---
 <html lang="en">
     <head>
@@ -23,13 +23,6 @@ import { projectsWithImages } from '../data/projects';
             <a href="/" class="back-home">home</a>
             <div class="projects-mosaic">
                 {Array.from({ length: 266 }, (_, i) => {
-                    const projectPositions = [
-                        135, 136, 137, 138, 139,
-                        160, 161, 162, 163, 164,
-                        185, 186, 187, 188, 189,
-                        210, 211, 212, 213, 214,
-                        235, 236, 237, 238, 239, 
-                    ];
                     const projectIndex = projectPositions.indexOf(i);
                     const color = ((i*7+Math.floor(i/25)*3)%20)+1;
                     return projectIndex !== -1 ? (
