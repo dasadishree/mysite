@@ -1,4 +1,4 @@
 [build]
-  base = "2026-7"
+  base = "2027"
   command = "npm run build"
   publish = "dist"

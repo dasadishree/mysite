@@ -1,6 +1,7 @@
 ---
 import './index.css';
 import { readdirSync } from 'node:fs';
+import ContactFooter from '../components/ContactFooter.astro';
 const photos = readdirSync('public/mephotos')
     .filter((file) => /\.(png|jpe?g|webp|avif)$/i.test(file))
     .map((file)=> `/mephotos/${file}`);
@@ -239,6 +240,8 @@ const aboutPhotos = readdirSync('public/aboutphotos')
             </div>
         </section>
 
+        <ContactFooter/>
+        
         <script is:inline>
             const image = document.querySelector('#portrait-image');
             if(image){

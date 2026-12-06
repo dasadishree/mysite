@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentProject = project;
         popupHeader.textContent = project.subheading || "Project";
         if (project.image) {
-            projectImage.src = `/projects/${project.image}`;
+            projectImage.src = `${import.meta.env.BASE_URL}projects/${project.image}`;
         }
         projectImage.alt = project.subheading || "Project";
         projectSubheading.textContent = project.subheading || "";

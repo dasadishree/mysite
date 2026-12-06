@@ -1,0 +1,167 @@
+html{
+    scroll-behavior: smooth;
+}
+
+.contact-footer{
+    position: relative;
+    width: 100%;
+    min-height: 390px;
+    box-sizing: border-box;
+    padding: 25px 5% 25px;
+    overflow: hidden;
+    background-image: url('/contact-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.contact-footer .lace{
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    width: 100%;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+.contact-footer .lace-bottom{
+    bottom: 0;
+}
+
+.contact-footer h2{
+    position: relative;
+    z-index: 2;
+    margin: 0 0 15px;
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(48px, 6vw, 85px);
+    font-style: italic;
+    font-weight: 400;
+    color: #8580A7;
+    -webkit-text-stroke: 3px white;
+    paint-order: stroke fill;
+}
+
+.footer-content{
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    max-width: 1250px;
+    margin: -12px auto 0;
+}
+
+.music-card {
+    flex: 0 1 420px;
+    min-width: 0;
+}
+
+.social-card{
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.footer-label{
+    margin: 0 0 12px;
+    color: white;
+    font-family: "Instrument Serif", serif;
+    font-size: 22px;
+    font-style: italic;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(60, 40, 80, 0.5);
+}  
+.music-card iframe{
+    display: block;
+    width: 100%;
+    height: 152px;
+    border: none;
+    border-radius: 10px;
+}
+
+.social-links{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+}
+
+.social-links a{
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    box-sizing: border-box;
+    color: #8580A7;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(133, 128, 167, 0.3);
+    border-radius: 13px;
+    text-decoration: none;
+    transition: transform 0.25s ease, background 0.2s ease;
+}
+.social-links a svg{
+    width: 27px;
+    height: 27px;
+}
+.social-links a:hover{
+    background: #CBFFFB;
+    transform: translateY(-6px) rotate(-8deg);
+    animation: icon-wiggle 0.35s ease;
+}
+
+@keyframes icon-wiggle{
+    0%, 100% {rotate: 0deg; }
+    25% {rotate: 9deg;}
+    50% {rotate: -9deg;}
+    75% {rotate: 5deg; }
+}
+@media(max-width: 700px){
+    .contact-footer{
+        padding: 25px 5% 55px;
+    }
+    .footer-content{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+    .music-card iframe{
+        height: 152px;
+    }
+    .social-links{
+        gap: 12px;
+    }
+    .social-links a {
+        width: 46px;
+        height: 46px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .social-links a:hover{
+        animation: none;
+        transform: none;
+    }
+}
+
+.archive-links {
+    position: relative;
+    z-index: 4;
+    text-align: center;
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 16px;
+}
+.archive-links a{
+    color: inherit;
+    text-decoration: underline;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin: 0 4px;
+}
+.archive-links a:hover{
+    opacity: 0.65;
+}

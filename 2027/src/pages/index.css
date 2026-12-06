@@ -1,3 +1,7 @@
+html{
+    scroll-behavior: smooth;
+}
+
 :root{
     --tile-1: #50AA9B;
     --tile-2: #70D2AA;

@@ -1,16 +1,20 @@
-<footer class="contact-footer">
+---
+import '../styles/footer.css';
+---
+
+<footer class="contact-footer" id="contact">
     <h2>contact me!</h2>
     <div class="footer-content">
         <div class="music-card">
             <p class="footer-label">music</p>
             <iframe
-                src="https://open.spotify.com/embed/playlist/3VhVQJRleiTtJe0XdYsqFK?utm_source=generator&theme=0"
+                src="https://open.spotify.com/embed/playlist/3VhVQJRleiTtJeOXdYsqFK?utm_source=generator"
                 width="100%"
-                height="352"
+                height="152"
                 frameborder="0"
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"
-                title="Spotify playlist"
+                title="Spotify playlist">
             </iframe>
         </div>
 
@@ -29,7 +33,7 @@
                 <a href="mailto:dasadishree@gmail.com" aria-label="Email" title="Email">
                     <svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
                 </a>
-                <a href="" target="_blank" rel="noopener noreferrer" aria-label="Resume" title="Resume">
+                <a href="https://drive.google.com/file/d/1QBd8Vm3_Ff5zbVtpZNQoI5SGzkKcGUHt/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Resume" title="Resume">
                     <svg viewBox="0 0 24 24"><path d="M6 2.5h8l4 4v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5v5h4M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
                 </a>
                 <a href="https://www.linkedin.com/in/dasadishree/" target="_blank" rel="noopener noreferrer" aria-label="Linkedin" title="Linkedin">
@@ -41,61 +45,18 @@
             </div> 
         </div>
     </div>
+
+    <div class="archive-links">
+        <span>older versions:</span>
+        <a href="/2024-5/">2024-25</a>
+        <span>·</span>
+        <a href="/2025-6/">2025-26</a>
+    </div>
+    
+    <img 
+        class="lace lace-bottom"
+        src="/lace/bottom.webp"
+        alt=""
+        decoding="async"
+    />
 </footer>
-
-<style>
-    .contact-footer{
-        position: relative;
-        width: 100%;
-        box-sizing: border-box;
-        padding: 55px 5% 25px;
-        overflow: hidden;
-        background: linear-gradient(to bottom, #CBFFFB, #FFFFFF 50%, #EFCBFF);
-    }
-
-    .contact-footer h2{
-        position: relative;
-        z-index: 2;
-        margin: 0 0 30px;
-        font-family: "Instrument Serif", serif;
-        font-size: clamp(55px, 7vw, 100px);
-        font-style: italic;
-        font-weight: 400;
-        color: #8580A7;
-        -webkit-text-stroke: 3px white;
-        paint-order: stroke fill;
-    }
-
-    .footer-content{
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 25px;
-        align-items: center;
-        max-width: 1250px;
-        margin: 0 auto;
-    }
-
-    .music-card, .social-card{
-        box-sizing: border-box;
-        min-width: 0;
-        padding: 22px;
-        background: rgba(255, 255, 255, 0.88);
-        border: 2px solid white;
-        border-radius: 20px;
-        box-shadow: 0 5px 20px rgba(100, 70, 120, 0.08);
-    }
-
-    .footer-label{
-        margin: 0 0 16px;
-        color: #8580A7;
-        font-family: "Instrument Serif", serif;
-        font-size: 23px;
-        font-style: italic;
-        text-align: center;
-    }  
-    .music-card iframe{
-        display: block;
-        border: none;
-        border-radius: 12px;
-    }
-</style>

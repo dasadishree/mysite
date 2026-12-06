@@ -1,6 +1,7 @@
 ---
 import './index.css';
 import { projectsWithImages, projectPositions } from '../data/projects';
+import ContactFooter from '../components/ContactFooter.astro';
 ---
 <html lang="en">
     <head>
@@ -54,6 +55,8 @@ import { projectsWithImages, projectPositions } from '../data/projects';
             <h2 class="project-title">projects</h2>
         </section>
 
+        <ContactFooter/>
+        
         <script>
             import { zoomOutToHome } from '../scripts/zoom-home';
 

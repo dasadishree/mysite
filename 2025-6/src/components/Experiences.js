@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!experience) return;
         currentExperienceId = id;
         titleText.textContent = experience.name;
-        previewImg.src = `/collage/${experience.image}`;
+        previewImg.src = `${import.meta.env.BASE_URL}collage/${experience.image}`;
         previewImg.alt = experience.name;
         header.textContent = experience.header;
         description.textContent = experience.description;
